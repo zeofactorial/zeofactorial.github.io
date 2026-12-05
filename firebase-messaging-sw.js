@@ -1,4 +1,5 @@
-// এই ফাইল ওয়েব সাইটের রুটে (index.html-এর পাশে, web/ ফোল্ডারে) থাকতে হবে।
+// এই ফাইল https://zeofactorial.github.io/firebase-messaging-sw.js ঠিকানায় থাকতে হবে
+// (অর্থাৎ zeofactorial.github.io নামের আলাদা রিপোর একদম রুটে)। অ্যাপ থাকে /mychat/ এ।
 importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
 
@@ -20,8 +21,8 @@ messaging.onBackgroundMessage((payload) => {
   const isCall = d.type === 'call';
   return self.registration.showNotification(d.title || 'MyChat', {
     body: d.body || '',
-    icon: '/icons/Icon-192.png',
-    badge: '/icons/Icon-192.png',
+    icon: '/mychat/icons/Icon-192.png',
+    badge: '/mychat/icons/Icon-192.png',
     tag: isCall ? 'call' : (d.conversation_id || 'msg'),
     renotify: true,
     requireInteraction: isCall,
@@ -33,7 +34,7 @@ messaging.onBackgroundMessage((payload) => {
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   const d = event.notification.data || {};
-  const url = d.conversation_id ? '/?c=' + encodeURIComponent(d.conversation_id) : '/';
+  const url = d.conversation_id ? '/mychat/?c=' + encodeURIComponent(d.conversation_id) : '/mychat/';
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
       for (const c of list) {
